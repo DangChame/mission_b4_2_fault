@@ -1,0 +1,27 @@
+ended at  : 2026-11-29 04:19:33
+elapsed   : 123s
+samples   : 15
+exit code : -
+            (제한 시간까지 종료되지 않았다)
+
+[제한 시간 도달 시점의 프로세스 생존 여부]
+살아 있음 (bootloader 20 / worker 24)
+
+[ps -ef | grep agent-leak-app]
+agent-a+      20       1  0 04:17 ?        00:00:00 /work/vendor/agent-leak-app-arm64
+agent-a+      24      20  0 04:17 ?        00:00:00 /work/vendor/agent-leak-app-arm64
+
+[ps -L -p 24 -o pid,tid,stat,pcpu,pmem,wchan:22,comm]
+    PID     TID STAT %CPU %MEM WCHAN                  COMMAND
+     24      24 SNl   0.0 12.5 futex_wait_queue       agent-leak-app-
+     24      83 SNl   0.3 12.5 do_select              agent-leak-app-
+     24      84 SNl   0.2 12.5 do_select              agent-leak-app-
+
+[VmRSS] VmRSS:	  503380 kB
+
+[앱 로그 마지막 5줄]
+2026-11-29 04:19:28,336 [INFO] [CpuWorker] Current Load: 10.00%
+2026-11-29 04:19:29,717 [INFO] [MemoryWorker] Current Heap: 450MB
+2026-11-29 04:19:30,451 [INFO] [CpuWorker] Cooldown complete (5.00%). Resuming load increase...
+2026-11-29 04:19:31,462 [INFO] [CpuWorker] Current Load: 5.00%
+2026-11-29 04:19:32,742 [INFO] [MemoryWorker] Current Heap: 475MB

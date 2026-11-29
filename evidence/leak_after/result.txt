@@ -1,8 +1,0 @@
-ended at  : 2026-11-29 03:46:27
-elapsed   : 66s
-samples   : 11
-exit code : 137
-            (128+9 = SIGKILL. MemoryGuard 가 SIGKILL 로 끊었다)
-
-[제한 시간 도달 시점의 프로세스 생존 여부]
-죽었음

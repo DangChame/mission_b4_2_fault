@@ -1,0 +1,37 @@
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'agent-admin' (uid=1000)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /home/agent-admin/agent/logs
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=128MB, CPU_MAX_OCCUPY=10%, MULTI_THREAD_ENABLE=False
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-11-29 04:17:08,286 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-11-29 04:17:08,286 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 128MB 		[ WARNING: Recommend Over 256MB ]
+ [ CPU    ] Limit: 10%  		[ OK ]
+ [ THREAD ] Concurrency: False 		[ OK ]
+--------------------------------------------------
+ >>> SYSTEM STATUS: STABLE. STARTING WORKLOAD MONITORING...
+==================================================
+
+2026-11-29 04:17:10,306 [INFO] [MemoryWorker] Current Heap: 25MB
+2026-11-29 04:17:13,333 [INFO] [MemoryWorker] Current Heap: 50MB
+2026-11-29 04:17:16,360 [INFO] [MemoryWorker] Current Heap: 75MB
+2026-11-29 04:17:19,372 [INFO] [MemoryWorker] Current Heap: 100MB
+2026-11-29 04:17:22,397 [INFO] [MemoryWorker] Current Heap: 125MB
+2026-11-29 04:17:25,418 [INFO] [MemoryWorker] Current Heap: 150MB
+2026-11-29 04:17:25,418 [CRITICAL] [MemoryGuard] Memory limit exceeded (150MB >= 128MB) / (Recommend Over 256MB)
+2026-11-29 04:17:25,418 [CRITICAL] [MemoryGuard] Self-terminating process 24 to prevent system instability.

@@ -5,16 +5,127 @@
 
 제출물의 본체는 **코드가 아니라 리포트 3건**입니다.
 
-| 리포트 | 장애 | 생존 시간 Before → After |
+| 리포트 | 장애 | 제공 바이너리 측정값 Before → After |
 |---|---|---|
-| [`reports/01_OOM.md`](reports/01_OOM.md) | Memory Leak → MemoryGuard(SIGKILL) | 15초 → 66초 (`MEMORY_LIMIT` 128→512) |
-| [`reports/02_CPU.md`](reports/02_CPU.md) | CPU 과점유 → Watchdog(SIGTERM) | 12초 → 39초 생존 (`CPU_MAX_OCCUPY` 20→100) |
-| [`reports/03_DEADLOCK.md`](reports/03_DEADLOCK.md) | 교착상태 → 무응답 (프로세스는 살아 있음) | 영구 정지 → 정상 종료 (`MULTI_THREAD_ENABLE` true→false) |
+| [`reports/01_OOM.md`](reports/01_OOM.md) | Memory Leak → MemoryGuard(SIGKILL) | **21초 → 123초 생존** (`MEMORY_LIMIT` 128→512) |
+| [`reports/02_CPU.md`](reports/02_CPU.md) | CPU 과점유 → CpuWorker(SIGTERM) | **37초 → 49초 생존** (`CPU_MAX_OCCUPY` **100→10**) |
+| [`reports/03_DEADLOCK.md`](reports/03_DEADLOCK.md) | 교착상태 → 무응답 (프로세스는 살아 있음) | **영구 정지 → 정상 동작** (`MULTI_THREAD_ENABLE` true→false) |
 | [`reports/04_BONUS_SCHEDULING.md`](reports/04_BONUS_SCHEDULING.md) | (보너스) 로그 패턴으로 스케줄링 알고리즘 추론 | — |
+
+위 수치는 **제공 바이너리** 로 돌린 것입니다 (`evidence/`, 아래 절).
+리포트 **본문**은 제공 바이너리를 받기 전 대체 앱으로 쓴 것이라 수치와 조치 방향이 다릅니다.
+각 리포트 맨 위에 그 사실을 적어 뒀습니다.
 
 ---
 
-## 먼저 밝혀 둘 것 — 제공 바이너리 없이 했습니다
+## 제공 바이너리로 재실행한 결과 (2026-11-29 추가)
+
+처음에는 `agent-app-leak.zip` 을 받지 못해 대체 앱으로 했습니다. 뒤늦게 zip 을 받아서
+**제공 바이너리로 전부 다시 돌렸습니다.** `evidence/` 안의 증거는 모두 제공 바이너리 실행 결과입니다.
+
+```bash
+unzip agent-app-leak.zip -d /tmp/agentzip
+mkdir -p vendor && cp /tmp/agentzip/agent-leak-app-* vendor/ && chmod +x vendor/agent-leak-app-*
+bash docker/run.sh
+# 컨테이너 안에서
+MEMORY_LIMIT=128 CPU_MAX_OCCUPY=10 MULTI_THREAD_ENABLE=false bash bin/scenario.sh oom_before
+```
+
+바이너리는 과정 배포물이라 저장소에 올리지 않았습니다 (`.gitignore`).
+
+### 여섯 번의 실행 결과
+
+| 라벨 | MEMORY_LIMIT | CPU_MAX_OCCUPY | MULTI_THREAD | 결과 | 종료 코드 |
+|---|---|---|---|---|---|
+| `oom_before` | **128** | 10 | false | **21초에 MemoryGuard 강제 종료** (RSS 16.3→141.3MB) | 137 (SIGKILL) |
+| `oom_after` | **512** | 10 | false | 123초 생존 (RSS 416.6MB 까지, 임계치 미도달) | 종료 안 됨 |
+| `cpu_before` | 512 | **100** | false | **37초에 CpuWorker 강제 종료** (RSS 16.3MB 고정) | 143 (SIGTERM) |
+| `cpu_after` | 512 | **10** | false | 49초 생존 | 종료 안 됨 |
+| `dl_before` | 512 | 10 | **true** | **영구 정지** (65초 생존, RSS 16.3→16.4MB, CPU 0.0%) | 종료 안 됨 |
+| `dl_after` | 512 | 10 | **false** | 49초 정상 동작 | 종료 안 됨 |
+
+### 대체 앱과 달랐던 점
+
+**1. `CPU_MAX_OCCUPY` 의 방향이 반대입니다.**
+
+제 대체 앱은 임계치를 올리면 더 오래 살았습니다. 제공 바이너리는 **반대**입니다.
+`CpuWorker` 가 `CPU_MAX_OCCUPY` 를 *목표치* 로 삼아 부하를 끌어올립니다.
+
+```
+CPU_MAX_OCCUPY=10   → 5% ↔ 10% 사이를 오르내리며 (Peak reached / Cooldown complete) 안전하게 생존
+CPU_MAX_OCCUPY=100  → 5% → 14% → 27% → 41% → 51% → 57% 로 계속 상승
+                      [CRITICAL] [CpuWorker] CPU Threshold Violated! (57.37%)  → SIGTERM
+```
+
+`CPU_MAX_OCCUPY=100` 일 때 Resource Check 가 `[ WARNING: Recommend Under 50% ]` 를 찍습니다.
+즉 **값을 올리는 것이 보호가 아니라 위험을 키우는 설정**입니다. 조치 방향이 반대입니다.
+
+**2. 프로세스가 둘입니다. 감시 대상을 잘못 고르면 증거가 통째로 틀어집니다.**
+
+PyInstaller 로 묶인 바이너리라 부트로더(부모)가 실제 워커(자식)를 띄웁니다.
+셸이 받는 PID 는 **부모**입니다.
+
+```
+agent-a+  20   1  /work/vendor/agent-leak-app-arm64     <- 부트로더, VmRSS 1548 kB,  스레드 1개, WCHAN do_wait
+agent-a+  24  20  /work/vendor/agent-leak-app-arm64     <- 실제 워커, VmRSS 16676 kB, 스레드 3개
+```
+
+부모를 감시하면 RSS 가 1.5MB 에 고정되고 CPU 가 0% 입니다. **메모리 누수도 CPU 과점유도
+하나도 안 보입니다.** 그래서 `monitor.sh` 의 `find_app_pid()` 를
+"같은 이름 후보 중 자손이 없는 것(= 잎)을 고른다" 로 고쳤습니다.
+
+제대로 골랐는지는 앱이 스스로 알려 줍니다.
+
+```
+[CRITICAL] [MemoryGuard] Self-terminating process 24 to prevent system instability.
+```
+
+앱이 찍은 `24` 와 `monitor.sh` 가 고른 PID 가 같습니다.
+
+**3. 데드락 로그에 자원 이름이 나옵니다.** 대체 앱은 `LOCK_A` / `LOCK_B` 였는데 제공 앱은 이렇습니다.
+
+```
+[Worker-Thread-1] LOCK ACQUIRED: [Shared_Memory_A]. (Holding...)
+[Worker-Thread-2] LOCK ACQUIRED: [Socket_Pool_B]. (Holding...)
+[Worker-Thread-1] Need resource [Socket_Pool_B] to finish job.
+[Worker-Thread-1] WAITING for [Socket_Pool_B]... (Status: BLOCKED)
+[Worker-Thread-2] Need resource [Shared_Memory_A] to write logs.
+[Worker-Thread-2] WAITING for [Shared_Memory_A]... (Status: BLOCKED)
+```
+
+순환 대기가 그대로 보입니다.
+
+```
+   Thread-1 ── 쥐고 있음 ──> Shared_Memory_A <── 기다림 ── Thread-2
+       │                                                    ▲
+       └── 기다림 ──> Socket_Pool_B ── 쥐고 있음 ───────────┘
+```
+
+그리고 `ps -L` 이 세 스레드 전부 `futex_wait_queue` 로 보여 줍니다. 커널이 "락을 기다린다" 고
+직접 알려 주는 것입니다. `STAT` 의 `N` 은 로그의
+`[SafetyGuard] Process priority lowered (nice=10)` 과 맞습니다.
+
+```
+    PID     TID STAT %CPU %MEM WCHAN                  COMMAND
+     24      24 SNl   0.0  0.4 futex_wait_queue       agent-leak-app-
+     24      83 SNl   0.0  0.4 futex_wait_queue       agent-leak-app-
+     24      84 SNl   0.0  0.4 futex_wait_queue       agent-leak-app-
+```
+
+**4. Boot Sequence 가 6단계입니다.** 대체 앱은 8단계로 만들었습니다. 검사 항목은 같고 묶음이 다릅니다.
+
+### 리포트 본문은 아직 대체 앱 기준입니다
+
+`reports/` 의 네 리포트는 **대체 앱으로 돌린 증거를 가지고 쓴 것**입니다.
+위에서 본 것처럼 제공 바이너리와 다른 점이 있습니다 (특히 `CPU_MAX_OCCUPY` 방향).
+
+제공 바이너리 기준으로 다시 쓰지 않았습니다. 그 작업을 하려면 세 리포트의
+증거·수치·조치 방향을 전부 교체해야 하는데, 지금 필요한 범위를 넘습니다.
+**제공 바이너리의 실제 측정값은 이 절의 표와 `evidence/` 가 전부 담고 있습니다.**
+
+---
+
+## 처음에 제공 바이너리 없이 했던 이야기
 
 과제 PDF 는 `agent-app-leak.zip` (x86 / arm64 바이너리) 를 받아 실행하라고 합니다.
 **그 파일을 받지 못했습니다.** 그래서 `app/agent_leak_app.py` 를 대체품으로 직접 만들었습니다.

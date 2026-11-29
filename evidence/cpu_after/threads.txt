@@ -1,0 +1,46 @@
+--- sample 1 (t+0s) ---
+[ps -L -p 24 -o pid,tid,stat,pcpu,pmem,wchan:22,comm]
+    PID     TID STAT %CPU %MEM WCHAN                  COMMAND
+     24      24 SN    1.0  0.4 do_select              agent-leak-app-
+[VmRSS] VmRSS:	   16676 kB
+
+--- sample 2 (t+8s) ---
+[ps -L -p 24 -o pid,tid,stat,pcpu,pmem,wchan:22,comm]
+    PID     TID STAT %CPU %MEM WCHAN                  COMMAND
+     24      24 SNl   0.3  2.3 futex_wait_queue       agent-leak-app-
+     24      83 SNl   0.1  2.3 do_select              agent-leak-app-
+     24      84 SNl   0.2  2.3 do_select              agent-leak-app-
+[VmRSS] VmRSS:	   93756 kB
+
+--- sample 3 (t+16s) ---
+[ps -L -p 24 -o pid,tid,stat,pcpu,pmem,wchan:22,comm]
+    PID     TID STAT %CPU %MEM WCHAN                  COMMAND
+     24      24 SNl   0.1  3.6 futex_wait_queue       agent-leak-app-
+     24      83 SNl   0.2  3.6 do_select              agent-leak-app-
+     24      84 SNl   0.2  3.6 do_select              agent-leak-app-
+[VmRSS] VmRSS:	  144964 kB
+
+--- sample 4 (t+24s) ---
+[ps -L -p 24 -o pid,tid,stat,pcpu,pmem,wchan:22,comm]
+    PID     TID STAT %CPU %MEM WCHAN                  COMMAND
+     24      24 SNl   0.1  5.5 futex_wait_queue       agent-leak-app-
+     24      83 SNl   0.2  5.5 do_select              agent-leak-app-
+     24      84 SNl   0.2  5.5 do_select              agent-leak-app-
+[VmRSS] VmRSS:	  221776 kB
+
+--- sample 5 (t+32s) ---
+[ps -L -p 24 -o pid,tid,stat,pcpu,pmem,wchan:22,comm]
+    PID     TID STAT %CPU %MEM WCHAN                  COMMAND
+     24      24 SNl   0.0  7.4 futex_wait_queue       agent-leak-app-
+     24      83 SNl   0.2  7.4 do_select              agent-leak-app-
+     24      84 SNl   0.2  7.4 do_select              agent-leak-app-
+[VmRSS] VmRSS:	  298588 kB
+
+--- sample 6 (t+41s) ---
+[ps -L -p 24 -o pid,tid,stat,pcpu,pmem,wchan:22,comm]
+    PID     TID STAT %CPU %MEM WCHAN                  COMMAND
+     24      24 SNl   0.0  9.3 futex_wait_queue       agent-leak-app-
+     24      83 SNl   0.2  9.3 do_select              agent-leak-app-
+     24      84 SNl   0.2  9.3 do_select              agent-leak-app-
+[VmRSS] VmRSS:	  375408 kB
+

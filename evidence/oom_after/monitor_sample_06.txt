@@ -1,0 +1,17 @@
+====== SYSTEM MONITOR RESULT ======
+
+[HEALTH CHECK]
+Checking process 'agent-leak-app-arm64'... [OK] (PID: 24)
+Checking port 15034... [OK]
+
+[SECURITY CHECK]
+[WARNING] Firewall state unknown (ufw/firewall-cmd not found)
+
+[RESOURCE MONITORING]
+CPU Usage : 1.5%
+MEM Usage : 16.8%
+DISK Used : 8%
+
+[WARNING] MEM threshold exceeded (16.8% > 10%)
+
+[INFO] Log appended: /home/agent-admin/agent/logs/monitor.log

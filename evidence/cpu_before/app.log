@@ -1,49 +1,43 @@
-====== AGENT APP BOOT SEQUENCE ======
-[1/8] Checking execution account (non-root)        [OK]
-... user=agent-admin uid=1000
-[2/8] Checking required environment variables      [OK]
-... all present
-[3/8] Checking AGENT_PORT == 15034                 [OK]
-... AGENT_PORT=15034
-[4/8] Checking directories (upload/key/log)        [OK]
-... ok
-[5/8] Checking secret.key content                  [OK]
-... /home/agent-admin/agent/api_keys/secret.key -> match
-[6/8] Checking MEMORY_LIMIT / CPU_MAX_OCCUPY       [OK]
-... MEMORY_LIMIT=128MB CPU_MAX_OCCUPY=20%
-[7/8] Checking MULTI_THREAD_ENABLE                 [OK]
-... MULTI_THREAD_ENABLE=True
-[8/8] Binding 0.0.0.0:15034                        [OK]
-... listening
->>> [SYSTEM] BOOT SEQUENCE COMPLETE <<<
->>> [SYSTEM] PID 15 <<<
->>> [SYSTEM] FAULT MODE: cpu <<<
-[2026-11-29 03:46:27.991] [+   0.002s] [Watchdog] policy active. CPU_MAX_OCCUPY=20%
-[2026-11-29 03:46:27.991] [+   0.002s] [Worker] compute task started (busy loop)
-[2026-11-29 03:46:28.991] [+   1.002s] [Worker] cycle=1 CPU=100.0% / max=20% spin=878929
-[2026-11-29 03:46:28.992] [+   1.003s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 20%) 1/12
-[2026-11-29 03:46:29.991] [+   2.002s] [Worker] cycle=2 CPU=100.0% / max=20% spin=869885
-[2026-11-29 03:46:29.992] [+   2.003s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 20%) 2/12
-[2026-11-29 03:46:30.991] [+   3.002s] [Worker] cycle=3 CPU=100.0% / max=20% spin=656670
-[2026-11-29 03:46:30.992] [+   3.003s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 20%) 3/12
-[2026-11-29 03:46:32.050] [+   4.060s] [Worker] cycle=4 CPU=100.1% / max=20% spin=756870
-[2026-11-29 03:46:32.050] [+   4.060s] [WARNING] [Watchdog] CPU occupancy over threshold (100.1% > 20%) 4/12
-[2026-11-29 03:46:33.050] [+   5.060s] [Worker] cycle=5 CPU=100.0% / max=20% spin=431102
-[2026-11-29 03:46:33.050] [+   5.060s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 20%) 5/12
-[2026-11-29 03:46:34.050] [+   6.060s] [Worker] cycle=6 CPU=100.0% / max=20% spin=360884
-[2026-11-29 03:46:34.050] [+   6.060s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 20%) 6/12
-[2026-11-29 03:46:35.050] [+   7.060s] [Worker] cycle=7 CPU=100.0% / max=20% spin=844242
-[2026-11-29 03:46:35.050] [+   7.060s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 20%) 7/12
-[2026-11-29 03:46:36.050] [+   8.060s] [Worker] cycle=8 CPU=100.0% / max=20% spin=943955
-[2026-11-29 03:46:36.050] [+   8.060s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 20%) 8/12
-[2026-11-29 03:46:37.050] [+   9.060s] [Worker] cycle=9 CPU=99.0% / max=20% spin=915979
-[2026-11-29 03:46:37.050] [+   9.060s] [WARNING] [Watchdog] CPU occupancy over threshold (99.0% > 20%) 9/12
-[2026-11-29 03:46:38.050] [+  10.060s] [Worker] cycle=10 CPU=100.0% / max=20% spin=999913
-[2026-11-29 03:46:38.050] [+  10.060s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 20%) 10/12
-[2026-11-29 03:46:39.050] [+  11.060s] [Worker] cycle=11 CPU=100.0% / max=20% spin=707804
-[2026-11-29 03:46:39.050] [+  11.060s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 20%) 11/12
-[2026-11-29 03:46:40.050] [+  12.060s] [Worker] cycle=12 CPU=100.0% / max=20% spin=27635
-[2026-11-29 03:46:40.050] [+  12.060s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 20%) 12/12
-[2026-11-29 03:46:40.050] [+  12.060s] [CRITICAL] [Watchdog] CPU occupancy exceeded 20% for 12 consecutive samples.
-[SYSTEM] WATCHDOG: INITIATING EMERGENCY ABORT (SIGTERM)
->>> [SYSTEM] SELF-TERMINATED (CPU Occupancy Exceeded) <<<
+>>> Starting Agent Boot Sequence...
+[1/6] Checking User Account               [OK]
+   ... Running as service user 'agent-admin' (uid=1000)
+[2/6] Verifying Environment Variables     [OK]
+   ... All required Envs correct
+[3/6] Checking Required Files             [OK]
+   ... Verified 'secret.key' with correct key string.
+[4/6] Checking Port Availability          [OK]
+   ... Port 15034 is available.
+[5/6] Verifying Log Permission            [OK]
+   ... Log directory is writable: /home/agent-admin/agent/logs
+[6/6] Verifying Mission Environment       [OK]
+   ... MEMORY_LIMIT=512MB, CPU_MAX_OCCUPY=100%, MULTI_THREAD_ENABLE=False
+------------------------------------------------------------
+All Boot Checks Passed!
+Agent READY
+2026-11-29 04:19:33,714 [INFO] [SafetyGuard] Process priority lowered (nice=10).
+2026-11-29 04:19:33,714 [INFO] Agent listening at port 15034
+
+==================================================
+ [ Agent Initiate ] Resource Check 
+==================================================
+ [ MEMORY ] Limit: 512MB 		[ OK ]
+ [ CPU    ] Limit: 100%  		[ WARNING: Recommend Under 50% ]
+ [ THREAD ] Concurrency: False 		[ OK ]
+--------------------------------------------------
+ >>> SYSTEM STATUS: STABLE. STARTING WORKLOAD MONITORING...
+==================================================
+
+2026-11-29 04:19:35,726 [INFO] [CpuWorker] Started. Maximum CPU Limit: 100%
+2026-11-29 04:19:35,727 [INFO] [CpuWorker] Current Load: 5.00%
+2026-11-29 04:19:38,849 [INFO] [CpuWorker] Current Load: 11.72%
+2026-11-29 04:19:41,978 [INFO] [CpuWorker] Current Load: 11.81%
+2026-11-29 04:19:45,105 [INFO] [CpuWorker] Current Load: 16.97%
+2026-11-29 04:19:48,223 [INFO] [CpuWorker] Current Load: 23.94%
+2026-11-29 04:19:51,353 [INFO] [CpuWorker] Current Load: 28.77%
+2026-11-29 04:19:54,483 [INFO] [CpuWorker] Current Load: 32.95%
+2026-11-29 04:19:57,609 [INFO] [CpuWorker] Current Load: 39.33%
+2026-11-29 04:20:00,736 [INFO] [CpuWorker] Current Load: 47.56%
+2026-11-29 04:20:03,863 [INFO] [CpuWorker] Current Load: 47.91%
+2026-11-29 04:20:06,990 [INFO] [CpuWorker] Current Load: 48.41%
+2026-11-29 04:20:10,118 [INFO] [CpuWorker] Current Load: 57.37%
+2026-11-29 04:20:10,221 [CRITICAL] [CpuWorker] CPU Threshold Violated! (57.370000000000005%).

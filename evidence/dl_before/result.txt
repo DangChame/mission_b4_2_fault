@@ -1,0 +1,27 @@
+ended at  : 2026-11-29 04:22:07
+elapsed   : 65s
+samples   : 8
+exit code : -
+            (제한 시간까지 종료되지 않았다)
+
+[제한 시간 도달 시점의 프로세스 생존 여부]
+살아 있음 (bootloader 20 / worker 24)
+
+[ps -ef | grep agent-leak-app]
+agent-a+      20       1  0 04:21 ?        00:00:00 /work/vendor/agent-leak-app-arm64
+agent-a+      24      20  0 04:21 ?        00:00:00 /work/vendor/agent-leak-app-arm64
+
+[ps -L -p 24 -o pid,tid,stat,pcpu,pmem,wchan:22,comm]
+    PID     TID STAT %CPU %MEM WCHAN                  COMMAND
+     24      24 SNl   0.0  0.4 futex_wait_queue       agent-leak-app-
+     24      83 SNl   0.0  0.4 futex_wait_queue       agent-leak-app-
+     24      84 SNl   0.0  0.4 futex_wait_queue       agent-leak-app-
+
+[VmRSS] VmRSS:	   16800 kB
+
+[앱 로그 마지막 5줄]
+2026-11-29 04:21:08,669 [INFO] [AgentWorker][Worker-Thread-2] Establishing network connections in Pool B...
+2026-11-29 04:21:10,681 [INFO] [AgentWorker][Worker-Thread-1] Need resource [Socket_Pool_B] to finish job.
+2026-11-29 04:21:10,682 [INFO] [AgentWorker][Worker-Thread-1] WAITING for [Socket_Pool_B]... (Status: BLOCKED)
+2026-11-29 04:21:10,682 [INFO] [AgentWorker][Worker-Thread-2] Need resource [Shared_Memory_A] to write logs.
+2026-11-29 04:21:10,683 [INFO] [AgentWorker][Worker-Thread-2] WAITING for [Shared_Memory_A]... (Status: BLOCKED)

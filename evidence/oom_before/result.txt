@@ -1,0 +1,15 @@
+ended at  : 2026-11-29 04:17:29
+elapsed   : 21s
+samples   : 4
+exit code : 137
+            (128+9 = SIGKILL)
+
+[제한 시간 도달 시점의 프로세스 생존 여부]
+죽었음
+
+[앱 로그 마지막 5줄]
+2026-11-29 04:17:19,372 [INFO] [MemoryWorker] Current Heap: 100MB
+2026-11-29 04:17:22,397 [INFO] [MemoryWorker] Current Heap: 125MB
+2026-11-29 04:17:25,418 [INFO] [MemoryWorker] Current Heap: 150MB
+2026-11-29 04:17:25,418 [CRITICAL] [MemoryGuard] Memory limit exceeded (150MB >= 128MB) / (Recommend Over 256MB)
+2026-11-29 04:17:25,418 [CRITICAL] [MemoryGuard] Self-terminating process 24 to prevent system instability.

@@ -1,9 +1,14 @@
 # [Analysis] 로그 패턴 분석을 통한 스케줄링 알고리즘 추론
 
+> **[2026-11-29 추가] 이 리포트는 과정 제공 바이너리가 아니라 대체 앱(`app/agent_leak_app.py`) 으로
+> 돌린 증거를 가지고 쓴 것입니다.** 뒤늦게 `agent-app-leak.zip` 을 받아 제공 바이너리로 전부
+> 다시 돌렸고, 그 결과와 대체 앱과 달랐던 점은 [README 의 "제공 바이너리로 재실행한 결과"](../README.md)
+> 에 정리했습니다. 실행 증거는 `evidence/` 에 있습니다 (제공 바이너리 기준).
+
 > 미션 B4-2 보너스 과제
 > 관측 환경: Ubuntu 22.04 컨테이너 (aarch64, CPU 2개), **CPython 3.10.12**
 > 관측 일시: 2026-11-29 03:47 (컨테이너 시간, UTC)
-> 증거 원본: `evidence/normal_sched/app.log` (워커 로그 648줄)
+> 증거 원본: 대체 앱의 `normal_sched` 실행 (워커 로그 648줄). 제공 바이너리로는 이 분석을 다시 하지 않았습니다
 > 재현: `AGENT_FAULT_MODE=normal AGENT_NORMAL_SECONDS=12 bash bin/scenario.sh normal sched`
 
 ## 0. 전제 — 무엇을 추론하는 것인가

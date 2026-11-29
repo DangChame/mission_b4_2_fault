@@ -1,9 +1,14 @@
 # [Bug] 멀티스레드 환경에서 교착상태(Deadlock) 발생으로 프로세스 영구 무응답
 
+> **[2026-11-29 추가] 이 리포트는 과정 제공 바이너리가 아니라 대체 앱(`app/agent_leak_app.py`) 으로
+> 돌린 증거를 가지고 쓴 것입니다.** 뒤늦게 `agent-app-leak.zip` 을 받아 제공 바이너리로 전부
+> 다시 돌렸고, 그 결과와 대체 앱과 달랐던 점은 [README 의 "제공 바이너리로 재실행한 결과"](../README.md)
+> 에 정리했습니다. 실행 증거는 `evidence/` 에 있습니다 (제공 바이너리 기준).
+
 > 미션 B4-2 장애 분석 리포트 3/3 — Deadlock
 > 관측 환경: Ubuntu 22.04 컨테이너 (aarch64, CPU 2개), Python 3.10.12
 > 관측 일시: 2026-11-29 03:47 (컨테이너 시간, UTC)
-> 증거 원본: `evidence/deadlock_before/`, `evidence/deadlock_after/`
+> 증거 원본: 대체 앱으로 돌린 것이고, 지금 `evidence/` 에는 제공 바이너리 증거(`dl_before/`, `dl_after/`)가 들어 있습니다
 
 ## 1. Description (현상 설명)
 

@@ -33,7 +33,7 @@ set -o pipefail
 # ======================================================================
 # 설정
 # ======================================================================
-APP_NAME="${AGENT_APP_NAME:-agent_app.py}"
+APP_NAME="${AGENT_APP_NAME:-agent-leak-app}"
 APP_PORT="${AGENT_PORT:-15034}"
 LOG_DIR="${AGENT_LOG_DIR:-/var/log/agent-app}"
 LOG_FILE="$LOG_DIR/monitor.log"
@@ -68,15 +68,53 @@ echo "[HEALTH CHECK]"
 # 그래서 후보마다 /proc/PID/cmdline 을 열어서, 첫 토큰이 정말 파이썬인지 확인한다.
 # /proc/PID/cmdline 은 인자들이 NUL(\0)로 구분되어 있어서 tr 로 줄바꿈으로 바꿔 첫 줄만 본다.
 find_app_pid() {
-    local pid exe
+    # 감시할 PID 를 고른다. 그냥 pgrep 결과를 쓰면 안 되는 이유가 두 가지 있다.
+    #
+    # (1) pgrep -f 는 명령줄에 그 글자가 들어간 것을 다 잡는다.
+    #     이 스크립트 자신, 이 스크립트를 띄운 셸, vim 으로 열어 둔 편집기까지 걸린다.
+    #     B4-1 에서 실제로 래퍼 셸의 PID 가 잡혀 로그에 엉뚱한 번호가 찍혔다.
+    #
+    # (2) 제공 바이너리(agent-leak-app)는 PyInstaller 로 묶여 있어서 프로세스가 둘이다.
+    #        PID 8  부트로더(부모)  RSS 1.5MB   스레드 1개  WCHAN do_wait
+    #        PID 10 실제 워커(자식) RSS 16.8MB  스레드 3개  WCHAN futex_wait_queue
+    #     이름이 똑같아서 pgrep 은 둘 다 돌려준다. 그런데 부모를 감시하면
+    #     RSS 가 1.5MB 에 고정되고 CPU 가 0% 로 나온다. 메모리 누수도, CPU 과점유도
+    #     전혀 안 보인다. 증거가 통째로 틀어진다.
+    #
+    # 그래서 "같은 이름의 후보 중 자손이 없는 것(= 잎)" 을 고른다.
+    # 부모는 자식을 가지고 있으니 탈락하고, 실제 워커가 선택된다.
+    local pid ppid candidates leaf has_child other other_ppid
+    candidates=""
     for pid in $(pgrep -f "$APP_NAME" 2>/dev/null); do
-        [ "$pid" = "$$" ] && continue               # 나 자신은 건너뛴다
-        exe=$(tr '\0' '\n' < "/proc/$pid/cmdline" 2>/dev/null | head -1)
-        case "$(basename "$exe" 2>/dev/null)" in
-            python|python3|python3.*) echo "$pid"; return 0 ;;
-        esac
+        [ "$pid" = "$$" ] && continue                      # 나 자신
+        [ "$pid" = "$PPID" ] && continue                   # 나를 띄운 셸
+        [ -r "/proc/$pid/stat" ] || continue
+        # /proc/PID/stat 의 4번째 항목이 ppid 다.
+        # comm(2번째)에 공백이 들어갈 수 있어서 ')' 뒤부터 세는 것이 정석이지만,
+        # 여기서는 awk 가 괄호를 포함한 토큰 하나로 세므로 $4 가 ppid 가 된다.
+        candidates="$candidates $pid"
     done
-    return 1
+    [ -z "$candidates" ] && return 1
+
+    for pid in $candidates; do
+        has_child="no"
+        for other in $candidates; do
+            [ "$other" = "$pid" ] && continue
+            other_ppid=$(awk '{print $4}' "/proc/$other/stat" 2>/dev/null)
+            if [ "$other_ppid" = "$pid" ]; then
+                has_child="yes"
+                break
+            fi
+        done
+        if [ "$has_child" = "no" ]; then
+            echo "$pid"
+            return 0
+        fi
+    done
+
+    # 전부 서로의 부모인 이상한 경우: 그냥 첫 번째를 쓴다
+    echo "$candidates" | awk '{print $1}'
+    return 0
 }
 
 APP_PID=$(find_app_pid)

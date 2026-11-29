@@ -1,0 +1,24 @@
+--- sample 1 (t+0s) ---
+[ps -L -p 24 -o pid,tid,stat,pcpu,pmem,wchan:22,comm]
+    PID     TID STAT %CPU %MEM WCHAN                  COMMAND
+     24      24 SN    2.0  0.4 do_select              agent-leak-app-
+[VmRSS] VmRSS:	   16676 kB
+
+--- sample 2 (t+5s) ---
+[ps -L -p 24 -o pid,tid,stat,pcpu,pmem,wchan:22,comm]
+    PID     TID STAT %CPU %MEM WCHAN                  COMMAND
+     24      24 SN    0.5  1.6 do_select              agent-leak-app-
+[VmRSS] VmRSS:	   67884 kB
+
+--- sample 3 (t+11s) ---
+[ps -L -p 24 -o pid,tid,stat,pcpu,pmem,wchan:22,comm]
+    PID     TID STAT %CPU %MEM WCHAN                  COMMAND
+     24      24 SN    0.3  2.9 do_select              agent-leak-app-
+[VmRSS] VmRSS:	  119092 kB
+
+--- sample 4 (t+16s) ---
+[ps -L -p 24 -o pid,tid,stat,pcpu,pmem,wchan:22,comm]
+    PID     TID STAT %CPU %MEM WCHAN                  COMMAND
+     24      24 SN    0.2  3.6 do_select              agent-leak-app-
+[VmRSS] VmRSS:	  144696 kB
+

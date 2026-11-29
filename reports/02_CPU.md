@@ -1,9 +1,18 @@
 # [Bug] CPU 과점유에 의한 Watchdog 보호 조치로 프로세스 종료 (SIGTERM)
 
+> **[2026-11-29 추가] 이 리포트는 과정 제공 바이너리가 아니라 대체 앱(`app/agent_leak_app.py`) 으로
+> 돌린 증거를 가지고 쓴 것입니다.** 뒤늦게 `agent-app-leak.zip` 을 받아 제공 바이너리로 전부
+> 다시 돌렸고, 그 결과와 대체 앱과 달랐던 점은 [README 의 "제공 바이너리로 재실행한 결과"](../README.md)
+> 에 정리했습니다. 실행 증거는 `evidence/` 에 있습니다 (제공 바이너리 기준).
+>
+> 특히 **`CPU_MAX_OCCUPY` 의 조치 방향이 반대**입니다. 아래 본문은 "값을 올리면 더 오래 산다" 고
+> 적고 있는데, 제공 바이너리에서는 값을 올리면 `CpuWorker` 가 그 목표까지 부하를 끌어올려
+> 오히려 더 빨리 죽습니다.
+
 > 미션 B4-2 장애 분석 리포트 2/3 — CPU Spike / Latency
 > 관측 환경: Ubuntu 22.04 컨테이너 (aarch64, **CPU 2개 할당**), Python 3.10.12
 > 관측 일시: 2026-11-29 03:46~03:47 (컨테이너 시간, UTC)
-> 증거 원본: `evidence/cpu_before/`, `evidence/cpu_after/`
+> 증거 원본: 대체 앱으로 돌린 것이고, 지금 `evidence/cpu_before/`, `evidence/cpu_after/` 에는 제공 바이너리 증거가 들어 있습니다
 
 ## 1. Description (현상 설명)
 

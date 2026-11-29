@@ -1,0 +1,10 @@
+bootloader PID : 20
+worker PID     : 24   <- 관제 대상
+
+[ps -ef | grep agent-leak-app]
+agent-a+      20       1  3 04:17 ?        00:00:00 /work/vendor/agent-leak-app-arm64
+agent-a+      24      20  1 04:17 ?        00:00:00 /work/vendor/agent-leak-app-arm64
+
+[부모/자식 RSS 비교]
+  bootloader VmRSS:	    1560 kB
+  worker     VmRSS:	   16676 kB
