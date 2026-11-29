@@ -186,6 +186,25 @@ B4-1 은 시스템 전체 CPU/MEM 을 기록했습니다. 그런데 B4-2 는 과
 
 원본은 `mission_b4_1_linux/bin/monitor.sh` 에 그대로 있습니다.
 
+### 로그의 `FIREWALL:unknown` 은 왜 그런가
+
+관제 로그 끝에 `FIREWALL:unknown` 이 찍힙니다. 과제 PDF 의 결과 예시는 `FIREWALL:active` 인데
+다릅니다. 이유는 이렇습니다.
+
+`monitor.sh` 의 방화벽 검사는 `ufw` 또는 `firewall-cmd` 를 찾습니다. B4-2 의 Dockerfile 에는
+**`ufw` 를 넣지 않았습니다.** 둘 다 없으면 `unknown` 이 됩니다.
+
+일부러 뺐습니다. `ufw` 는 커널의 netfilter 를 건드려서 컨테이너에서 쓰려면 `--privileged` 가
+필요합니다. B4-2 는 방화벽을 보는 과제가 아니고(그건 B4-1 이었습니다), 장애 재현에
+`--privileged` 를 붙일 이유가 없습니다. 권한을 필요한 만큼만 주는 쪽을 택했습니다.
+
+이 값은 리포트의 증거로 쓰지 않습니다. 세 리포트 모두 `PROC_CPU` / `PROC_RSS` / `SYS_CPU` 와
+앱 로그만 근거로 씁니다. 방화벽 상태는 장애 세 종류와 무관합니다.
+
+`active` 로 찍히는 것을 보려면 B4-1 쪽 환경을 쓰면 됩니다. 거기는 `ufw` 가 들어 있고
+`--privileged` 로 띄우며, 루트 전용인 `ufw status` 를 읽기 위한 least-privilege sudoers 규칙까지
+들어 있습니다.
+
 ### 한계도 적어 둡니다
 
 `ps` 의 `%cpu` 는 **프로세스가 태어난 뒤의 평균**입니다. 순간값이 아닙니다.
