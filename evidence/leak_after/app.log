@@ -1,0 +1,88 @@
+====== AGENT APP BOOT SEQUENCE ======
+[1/8] Checking execution account (non-root)        [OK]
+... user=agent-admin uid=1000
+[2/8] Checking required environment variables      [OK]
+... all present
+[3/8] Checking AGENT_PORT == 15034                 [OK]
+... AGENT_PORT=15034
+[4/8] Checking directories (upload/key/log)        [OK]
+... ok
+[5/8] Checking secret.key content                  [OK]
+... /home/agent-admin/agent/api_keys/secret.key -> match
+[6/8] Checking MEMORY_LIMIT / CPU_MAX_OCCUPY       [OK]
+... MEMORY_LIMIT=512MB CPU_MAX_OCCUPY=20%
+[7/8] Checking MULTI_THREAD_ENABLE                 [OK]
+... MULTI_THREAD_ENABLE=True
+[8/8] Binding 0.0.0.0:15034                        [OK]
+... listening
+>>> [SYSTEM] BOOT SEQUENCE COMPLETE <<<
+>>> [SYSTEM] PID 15 <<<
+>>> [SYSTEM] FAULT MODE: leak <<<
+[2026-11-29 03:45:20.958] [+   0.003s] [MemoryGuard] policy active. MEMORY_LIMIT=512MB
+[2026-11-29 03:45:20.959] [+   0.003s] [Worker] cache task started. chunk=8MB interval=1.0s
+[2026-11-29 03:45:20.960] [+   0.005s] [Worker] cycle=1 cached_chunks=1 RSS=17.8MB / limit=512MB
+[2026-11-29 03:45:19.965] [+   1.010s] [Worker] cycle=2 cached_chunks=2 RSS=25.8MB / limit=512MB
+[2026-11-29 03:45:22.992] [+   2.017s] [Worker] cycle=3 cached_chunks=3 RSS=33.8MB / limit=512MB
+[2026-11-29 03:45:24.001] [+   3.027s] [Worker] cycle=4 cached_chunks=4 RSS=41.8MB / limit=512MB
+[2026-11-29 03:45:25.010] [+   4.035s] [Worker] cycle=5 cached_chunks=5 RSS=49.8MB / limit=512MB
+[2026-11-29 03:45:26.021] [+   5.046s] [Worker] cycle=6 cached_chunks=6 RSS=57.8MB / limit=512MB
+[2026-11-29 03:45:27.026] [+   6.051s] [Worker] cycle=7 cached_chunks=7 RSS=65.8MB / limit=512MB
+[2026-11-29 03:45:28.032] [+   7.057s] [Worker] cycle=8 cached_chunks=8 RSS=73.8MB / limit=512MB
+[2026-11-29 03:45:29.040] [+   8.065s] [Worker] cycle=9 cached_chunks=9 RSS=81.8MB / limit=512MB
+[2026-11-29 03:45:30.045] [+   9.070s] [Worker] cycle=10 cached_chunks=10 RSS=89.8MB / limit=512MB
+[2026-11-29 03:45:31.050] [+  10.075s] [Worker] cycle=11 cached_chunks=11 RSS=97.8MB / limit=512MB
+[2026-11-29 03:45:32.060] [+  11.080s] [Worker] cycle=12 cached_chunks=12 RSS=105.8MB / limit=512MB
+[2026-11-29 03:45:33.069] [+  12.089s] [Worker] cycle=13 cached_chunks=13 RSS=113.8MB / limit=512MB
+[2026-11-29 03:45:34.075] [+  13.095s] [Worker] cycle=14 cached_chunks=14 RSS=121.8MB / limit=512MB
+[2026-11-29 03:45:35.086] [+  14.106s] [Worker] cycle=15 cached_chunks=15 RSS=129.8MB / limit=512MB
+[2026-11-29 03:45:36.097] [+  15.117s] [Worker] cycle=16 cached_chunks=16 RSS=137.8MB / limit=512MB
+[2026-11-29 03:45:37.107] [+  16.127s] [Worker] cycle=17 cached_chunks=17 RSS=145.8MB / limit=512MB
+[2026-11-29 03:45:38.120] [+  17.140s] [Worker] cycle=18 cached_chunks=18 RSS=153.8MB / limit=512MB
+[2026-11-29 03:45:39.130] [+  18.150s] [Worker] cycle=19 cached_chunks=19 RSS=161.8MB / limit=512MB
+[2026-11-29 03:45:40.139] [+  19.159s] [Worker] cycle=20 cached_chunks=20 RSS=169.8MB / limit=512MB
+[2026-11-29 03:45:41.148] [+  20.168s] [Worker] cycle=21 cached_chunks=21 RSS=177.8MB / limit=512MB
+[2026-11-29 03:45:42.162] [+  21.181s] [Worker] cycle=22 cached_chunks=22 RSS=185.8MB / limit=512MB
+[2026-11-29 03:45:43.171] [+  22.190s] [Worker] cycle=23 cached_chunks=23 RSS=193.8MB / limit=512MB
+[2026-11-29 03:45:44.180] [+  23.199s] [Worker] cycle=24 cached_chunks=24 RSS=201.9MB / limit=512MB
+[2026-11-29 03:45:45.187] [+  24.207s] [Worker] cycle=25 cached_chunks=25 RSS=209.9MB / limit=512MB
+[2026-11-29 03:45:46.195] [+  25.215s] [Worker] cycle=26 cached_chunks=26 RSS=217.9MB / limit=512MB
+[2026-11-29 03:45:47.203] [+  26.223s] [Worker] cycle=27 cached_chunks=27 RSS=225.9MB / limit=512MB
+[2026-11-29 03:45:48.214] [+  27.234s] [Worker] cycle=28 cached_chunks=28 RSS=233.9MB / limit=512MB
+[2026-11-29 03:45:49.225] [+  28.244s] [Worker] cycle=29 cached_chunks=29 RSS=241.9MB / limit=512MB
+[2026-11-29 03:45:50.236] [+  29.256s] [Worker] cycle=30 cached_chunks=30 RSS=249.9MB / limit=512MB
+[2026-11-29 03:45:51.247] [+  30.267s] [Worker] cycle=31 cached_chunks=31 RSS=257.9MB / limit=512MB
+[2026-11-29 03:45:52.255] [+  31.272s] [Worker] cycle=32 cached_chunks=32 RSS=265.9MB / limit=512MB
+[2026-11-29 03:45:53.266] [+  32.283s] [Worker] cycle=33 cached_chunks=33 RSS=273.9MB / limit=512MB
+[2026-11-29 03:45:54.274] [+  33.291s] [Worker] cycle=34 cached_chunks=34 RSS=281.9MB / limit=512MB
+[2026-11-29 03:45:55.283] [+  34.300s] [Worker] cycle=35 cached_chunks=35 RSS=289.9MB / limit=512MB
+[2026-11-29 03:45:56.294] [+  35.311s] [Worker] cycle=36 cached_chunks=36 RSS=297.9MB / limit=512MB
+[2026-11-29 03:45:57.300] [+  36.317s] [Worker] cycle=37 cached_chunks=37 RSS=305.9MB / limit=512MB
+[2026-11-29 03:45:58.303] [+  37.321s] [Worker] cycle=38 cached_chunks=38 RSS=313.9MB / limit=512MB
+[2026-11-29 03:45:59.313] [+  38.330s] [Worker] cycle=39 cached_chunks=39 RSS=321.9MB / limit=512MB
+[2026-11-29 03:46:00.323] [+  39.340s] [Worker] cycle=40 cached_chunks=40 RSS=329.9MB / limit=512MB
+[2026-11-29 03:46:01.330] [+  40.347s] [Worker] cycle=41 cached_chunks=41 RSS=337.9MB / limit=512MB
+[2026-11-29 03:46:02.334] [+  41.354s] [Worker] cycle=42 cached_chunks=42 RSS=345.9MB / limit=512MB
+[2026-11-29 03:46:03.341] [+  42.362s] [Worker] cycle=43 cached_chunks=43 RSS=353.9MB / limit=512MB
+[2026-11-29 03:46:04.348] [+  43.369s] [Worker] cycle=44 cached_chunks=44 RSS=361.9MB / limit=512MB
+[2026-11-29 03:46:05.354] [+  44.375s] [Worker] cycle=45 cached_chunks=45 RSS=369.9MB / limit=512MB
+[2026-11-29 03:46:06.363] [+  45.384s] [Worker] cycle=46 cached_chunks=46 RSS=377.9MB / limit=512MB
+[2026-11-29 03:46:07.373] [+  46.394s] [Worker] cycle=47 cached_chunks=47 RSS=385.9MB / limit=512MB
+[2026-11-29 03:46:08.381] [+  47.401s] [Worker] cycle=48 cached_chunks=48 RSS=393.9MB / limit=512MB
+[2026-11-29 03:46:09.392] [+  48.413s] [Worker] cycle=49 cached_chunks=49 RSS=402.0MB / limit=512MB
+[2026-11-29 03:46:10.400] [+  49.421s] [Worker] cycle=50 cached_chunks=50 RSS=410.0MB / limit=512MB
+[2026-11-29 03:46:11.409] [+  50.430s] [Worker] cycle=51 cached_chunks=51 RSS=418.0MB / limit=512MB
+[2026-11-29 03:46:12.387] [+  51.441s] [Worker] cycle=52 cached_chunks=52 RSS=426.0MB / limit=512MB
+[2026-11-29 03:46:13.396] [+  52.450s] [Worker] cycle=53 cached_chunks=53 RSS=434.0MB / limit=512MB
+[2026-11-29 03:46:14.405] [+  53.459s] [Worker] cycle=54 cached_chunks=54 RSS=442.0MB / limit=512MB
+[2026-11-29 03:46:15.411] [+  54.465s] [Worker] cycle=55 cached_chunks=55 RSS=450.0MB / limit=512MB
+[2026-11-29 03:46:16.420] [+  55.474s] [Worker] cycle=56 cached_chunks=56 RSS=458.0MB / limit=512MB
+[2026-11-29 03:46:17.429] [+  56.483s] [Worker] cycle=57 cached_chunks=57 RSS=466.0MB / limit=512MB
+[2026-11-29 03:46:18.443] [+  57.497s] [Worker] cycle=58 cached_chunks=58 RSS=474.0MB / limit=512MB
+[2026-11-29 03:46:19.450] [+  58.504s] [Worker] cycle=59 cached_chunks=59 RSS=482.0MB / limit=512MB
+[2026-11-29 03:46:20.463] [+  59.516s] [Worker] cycle=60 cached_chunks=60 RSS=490.0MB / limit=512MB
+[2026-11-29 03:46:21.474] [+  60.528s] [Worker] cycle=61 cached_chunks=61 RSS=498.0MB / limit=512MB
+[2026-11-29 03:46:22.515] [+  61.534s] [Worker] cycle=62 cached_chunks=62 RSS=506.0MB / limit=512MB
+[2026-11-29 03:46:23.529] [+  62.548s] [Worker] cycle=63 cached_chunks=63 RSS=514.0MB / limit=512MB
+[2026-11-29 03:46:23.529] [+  62.548s] [CRITICAL] [MemoryGuard] Memory limit exceeded (514MB >= 512MB) / (Recommend Over 1024MB)
+[2026-11-29 03:46:23.529] [+  62.548s] [CRITICAL] [MemoryGuard] Self-terminating process 15 to prevent system instability.
+>>> [SYSTEM] SELF-TERMINATED (Memory Limit Exceeded) <<<

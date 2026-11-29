@@ -1,0 +1,17 @@
+====== SYSTEM MONITOR RESULT ======
+
+[HEALTH CHECK]
+Checking process 'agent_leak_app.py'... [OK] (PID: 15)
+Checking port 15034... [OK]
+
+[SECURITY CHECK]
+[WARNING] Firewall state unknown (ufw/firewall-cmd not found)
+
+[RESOURCE MONITORING]
+CPU Usage : 50.5%
+MEM Usage : 8.1%
+DISK Used : 8%
+
+[WARNING] CPU threshold exceeded (50.5% > 20%)
+
+[INFO] Log appended: /home/agent-admin/agent/logs/monitor.log

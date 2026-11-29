@@ -1,0 +1,81 @@
+====== AGENT APP BOOT SEQUENCE ======
+[1/8] Checking execution account (non-root)        [OK]
+... user=agent-admin uid=1000
+[2/8] Checking required environment variables      [OK]
+... all present
+[3/8] Checking AGENT_PORT == 15034                 [OK]
+... AGENT_PORT=15034
+[4/8] Checking directories (upload/key/log)        [OK]
+... ok
+[5/8] Checking secret.key content                  [OK]
+... /home/agent-admin/agent/api_keys/secret.key -> match
+[6/8] Checking MEMORY_LIMIT / CPU_MAX_OCCUPY       [OK]
+... MEMORY_LIMIT=128MB CPU_MAX_OCCUPY=100%
+[7/8] Checking MULTI_THREAD_ENABLE                 [OK]
+... MULTI_THREAD_ENABLE=True
+[8/8] Binding 0.0.0.0:15034                        [OK]
+... listening
+>>> [SYSTEM] BOOT SEQUENCE COMPLETE <<<
+>>> [SYSTEM] PID 15 <<<
+>>> [SYSTEM] FAULT MODE: cpu <<<
+[2026-11-29 03:46:41.005] [+   0.002s] [Watchdog] policy active. CPU_MAX_OCCUPY=100%
+[2026-11-29 03:46:41.005] [+   0.002s] [Worker] compute task started (busy loop)
+[2026-11-29 03:46:42.059] [+   1.054s] [Worker] cycle=1 CPU=99.6% / max=100% spin=294578
+[2026-11-29 03:46:43.059] [+   2.054s] [Worker] cycle=2 CPU=100.0% / max=100% spin=828845
+[2026-11-29 03:46:44.059] [+   3.054s] [Worker] cycle=3 CPU=100.0% / max=100% spin=757424
+[2026-11-29 03:46:44.060] [+   3.054s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 1/12
+[2026-11-29 03:46:45.059] [+   4.054s] [Worker] cycle=4 CPU=100.0% / max=100% spin=643939
+[2026-11-29 03:46:46.060] [+   5.054s] [Worker] cycle=5 CPU=100.0% / max=100% spin=490960
+[2026-11-29 03:46:47.059] [+   6.054s] [Worker] cycle=6 CPU=100.0% / max=100% spin=428397
+[2026-11-29 03:46:47.059] [+   6.054s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 1/12
+[2026-11-29 03:46:48.060] [+   7.054s] [Worker] cycle=7 CPU=100.0% / max=100% spin=172033
+[2026-11-29 03:46:49.059] [+   8.054s] [Worker] cycle=8 CPU=100.0% / max=100% spin=95041
+[2026-11-29 03:46:49.060] [+   8.054s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 1/12
+[2026-11-29 03:46:50.059] [+   9.054s] [Worker] cycle=9 CPU=100.0% / max=100% spin=738994
+[2026-11-29 03:46:50.060] [+   9.054s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 2/12
+[2026-11-29 03:46:51.059] [+  10.054s] [Worker] cycle=10 CPU=100.0% / max=100% spin=476085
+[2026-11-29 03:46:52.107] [+  11.150s] [Worker] cycle=11 CPU=104.0% / max=100% spin=531137
+[2026-11-29 03:46:52.107] [+  11.151s] [WARNING] [Watchdog] CPU occupancy over threshold (104.0% > 100%) 1/12
+[2026-11-29 03:46:53.107] [+  12.150s] [Worker] cycle=12 CPU=100.0% / max=100% spin=65245
+[2026-11-29 03:46:54.107] [+  13.150s] [Worker] cycle=13 CPU=100.0% / max=100% spin=133359
+[2026-11-29 03:46:54.107] [+  13.150s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 1/12
+[2026-11-29 03:46:55.107] [+  14.150s] [Worker] cycle=14 CPU=100.0% / max=100% spin=623720
+[2026-11-29 03:46:56.107] [+  15.150s] [Worker] cycle=15 CPU=100.0% / max=100% spin=558396
+[2026-11-29 03:46:56.107] [+  15.151s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 1/12
+[2026-11-29 03:46:57.107] [+  16.150s] [Worker] cycle=16 CPU=100.0% / max=100% spin=661832
+[2026-11-29 03:46:58.107] [+  17.150s] [Worker] cycle=17 CPU=100.0% / max=100% spin=12579
+[2026-11-29 03:46:58.107] [+  17.151s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 1/12
+[2026-11-29 03:46:59.107] [+  18.150s] [Worker] cycle=18 CPU=100.0% / max=100% spin=330536
+[2026-11-29 03:47:00.107] [+  19.150s] [Worker] cycle=19 CPU=100.0% / max=100% spin=722506
+[2026-11-29 03:47:00.107] [+  19.150s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 1/12
+[2026-11-29 03:47:01.107] [+  20.150s] [Worker] cycle=20 CPU=100.0% / max=100% spin=549106
+[2026-11-29 03:47:02.107] [+  21.106s] [Worker] cycle=21 CPU=96.0% / max=100% spin=839239
+[2026-11-29 03:47:03.107] [+  22.106s] [Worker] cycle=22 CPU=100.0% / max=100% spin=749367
+[2026-11-29 03:47:03.107] [+  22.106s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 1/12
+[2026-11-29 03:47:04.107] [+  23.106s] [Worker] cycle=23 CPU=100.0% / max=100% spin=692066
+[2026-11-29 03:47:05.107] [+  24.106s] [Worker] cycle=24 CPU=100.0% / max=100% spin=570851
+[2026-11-29 03:47:06.107] [+  25.106s] [Worker] cycle=25 CPU=100.0% / max=100% spin=450836
+[2026-11-29 03:47:06.107] [+  25.106s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 1/12
+[2026-11-29 03:47:07.107] [+  26.106s] [Worker] cycle=26 CPU=100.0% / max=100% spin=882394
+[2026-11-29 03:47:08.107] [+  27.106s] [Worker] cycle=27 CPU=99.0% / max=100% spin=210927
+[2026-11-29 03:47:09.107] [+  28.106s] [Worker] cycle=28 CPU=100.0% / max=100% spin=807176
+[2026-11-29 03:47:10.107] [+  29.106s] [Worker] cycle=29 CPU=100.0% / max=100% spin=775411
+[2026-11-29 03:47:10.107] [+  29.106s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 1/12
+[2026-11-29 03:47:11.107] [+  30.106s] [Worker] cycle=30 CPU=100.0% / max=100% spin=751415
+[2026-11-29 03:47:11.107] [+  30.106s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 2/12
+[2026-11-29 03:47:12.107] [+  31.113s] [Worker] cycle=31 CPU=101.0% / max=100% spin=720647
+[2026-11-29 03:47:12.107] [+  31.113s] [WARNING] [Watchdog] CPU occupancy over threshold (101.0% > 100%) 3/12
+[2026-11-29 03:47:13.107] [+  32.113s] [Worker] cycle=32 CPU=100.0% / max=100% spin=789378
+[2026-11-29 03:47:13.107] [+  32.113s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 4/12
+[2026-11-29 03:47:14.107] [+  33.113s] [Worker] cycle=33 CPU=100.0% / max=100% spin=828226
+[2026-11-29 03:47:14.107] [+  33.113s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 5/12
+[2026-11-29 03:47:15.107] [+  34.113s] [Worker] cycle=34 CPU=100.0% / max=100% spin=539745
+[2026-11-29 03:47:16.107] [+  35.113s] [Worker] cycle=35 CPU=100.0% / max=100% spin=82840
+[2026-11-29 03:47:17.107] [+  36.113s] [Worker] cycle=36 CPU=100.0% / max=100% spin=393378
+[2026-11-29 03:47:18.107] [+  37.113s] [Worker] cycle=37 CPU=100.0% / max=100% spin=362406
+[2026-11-29 03:47:18.107] [+  37.113s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 1/12
+[2026-11-29 03:47:19.107] [+  38.113s] [Worker] cycle=38 CPU=100.0% / max=100% spin=275217
+[2026-11-29 03:47:20.107] [+  39.113s] [Worker] cycle=39 CPU=100.0% / max=100% spin=51319
+[2026-11-29 03:47:20.108] [+  39.113s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 1/12
+[2026-11-29 03:47:21.107] [+  40.113s] [Worker] cycle=40 CPU=100.0% / max=100% spin=849714
+[2026-11-29 03:47:21.107] [+  40.113s] [WARNING] [Watchdog] CPU occupancy over threshold (100.0% > 100%) 2/12

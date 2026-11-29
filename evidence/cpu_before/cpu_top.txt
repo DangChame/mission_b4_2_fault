@@ -1,0 +1,57 @@
+--- sample 1 (t+0s) ---
+[top -b -n2 -d 1 -p $PID  (두 번째 묶음이 순간값)]
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+     15 agent-a+  20   0   14600   9996   5504 R 100.0   0.2   0:01.46 python3
+
+top - 03:46:30 up 30 min,  0 users,  load average: 0.02, 0.07, 0.12
+Tasks:   1 total,   1 running,   0 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 50.0 us,  0.0 sy,  0.0 ni, 50.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   3904.8 total,   2911.7 free,    185.9 used,    807.1 buff/cache
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   3567.4 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+     15 agent-a+  20   0   14600   9996   5504 R 100.0   0.2   0:02.47 python3
+
+[ps -p $PID -o pid,stat,pcpu,pmem,etimes,time,comm]
+    PID STAT %CPU %MEM ELAPSED     TIME COMMAND
+     15 R    82.3  0.2       3 00:00:02 python3
+
+--- sample 2 (t+4s) ---
+[top -b -n2 -d 1 -p $PID  (두 번째 묶음이 순간값)]
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+     15 agent-a+  20   0   14600   9996   5504 R 100.0   0.2   0:05.64 python3
+
+top - 03:46:34 up 31 min,  0 users,  load average: 0.10, 0.08, 0.13
+Tasks:   1 total,   1 running,   0 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 49.8 us,  0.0 sy,  0.0 ni, 50.2 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   3904.8 total,   2917.3 free,    180.4 used,    807.1 buff/cache
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   3573.0 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+     15 agent-a+  20   0   14600   9996   5504 R 100.0   0.2   0:06.65 python3
+
+[ps -p $PID -o pid,stat,pcpu,pmem,etimes,time,comm]
+    PID STAT %CPU %MEM ELAPSED     TIME COMMAND
+     15 R    95.0  0.2       7 00:00:06 python3
+
+--- sample 3 (t+8s) ---
+[top -b -n2 -d 1 -p $PID  (두 번째 묶음이 순간값)]
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+     15 agent-a+  20   0   14600   9996   5504 R 100.0   0.2   0:09.82 python3
+
+top - 03:46:38 up 31 min,  0 users,  load average: 0.17, 0.10, 0.13
+Tasks:   1 total,   1 running,   0 sleeping,   0 stopped,   0 zombie
+%Cpu(s): 50.0 us,  0.0 sy,  0.0 ni, 50.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   3904.8 total,   2921.0 free,    176.6 used,    807.1 buff/cache
+MiB Swap:      0.0 total,      0.0 free,      0.0 used.   3576.7 avail Mem 
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+     15 agent-a+  20   0   14600   9996   5504 R 100.0   0.2   0:10.82 python3
+
+[ps -p $PID -o pid,stat,pcpu,pmem,etimes,time,comm]
+    PID STAT %CPU %MEM ELAPSED     TIME COMMAND
+     15 R    98.3  0.2      11 00:00:10 python3
+

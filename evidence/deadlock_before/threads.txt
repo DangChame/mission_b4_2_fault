@@ -1,0 +1,50 @@
+--- sample 1 (t+0s) ---
+[ps -ef | grep agent_leak_app]
+agent-a+      14       1  0 03:47 ?        00:00:00 python3 /work/app/agent_leak_app.py
+
+[ps -L -p $PID -o pid,tid,stat,pcpu,pmem,wchan:20,comm]
+    PID     TID STAT %CPU %MEM WCHAN                COMMAND
+     14      14 Sl    0.0  0.2 futex_wait_queue     python3
+     14      17 Sl    0.0  0.2 do_select            python3
+     14      18 Sl    0.0  0.2 do_select            python3
+
+--- sample 2 (t+6s) ---
+[ps -ef | grep agent_leak_app]
+agent-a+      14       1  0 03:47 ?        00:00:00 python3 /work/app/agent_leak_app.py
+
+[ps -L -p $PID -o pid,tid,stat,pcpu,pmem,wchan:20,comm]
+    PID     TID STAT %CPU %MEM WCHAN                COMMAND
+     14      14 Sl    0.0  0.2 do_select            python3
+     14      17 Sl    0.0  0.2 futex_wait_queue     python3
+     14      18 Sl    0.0  0.2 futex_wait_queue     python3
+
+--- sample 3 (t+12s) ---
+[ps -ef | grep agent_leak_app]
+agent-a+      14       1  0 03:47 ?        00:00:00 python3 /work/app/agent_leak_app.py
+
+[ps -L -p $PID -o pid,tid,stat,pcpu,pmem,wchan:20,comm]
+    PID     TID STAT %CPU %MEM WCHAN                COMMAND
+     14      14 Sl    0.0  0.2 do_select            python3
+     14      17 Sl    0.0  0.2 futex_wait_queue     python3
+     14      18 Sl    0.0  0.2 futex_wait_queue     python3
+
+--- sample 4 (t+18s) ---
+[ps -ef | grep agent_leak_app]
+agent-a+      14       1  0 03:47 ?        00:00:00 python3 /work/app/agent_leak_app.py
+
+[ps -L -p $PID -o pid,tid,stat,pcpu,pmem,wchan:20,comm]
+    PID     TID STAT %CPU %MEM WCHAN                COMMAND
+     14      14 Sl    0.0  0.2 do_select            python3
+     14      17 Sl    0.0  0.2 futex_wait_queue     python3
+     14      18 Sl    0.0  0.2 futex_wait_queue     python3
+
+--- sample 5 (t+24s) ---
+[ps -ef | grep agent_leak_app]
+agent-a+      14       1  0 03:47 ?        00:00:00 python3 /work/app/agent_leak_app.py
+
+[ps -L -p $PID -o pid,tid,stat,pcpu,pmem,wchan:20,comm]
+    PID     TID STAT %CPU %MEM WCHAN                COMMAND
+     14      14 Sl    0.0  0.2 do_select            python3
+     14      17 Sl    0.0  0.2 futex_wait_queue     python3
+     14      18 Sl    0.0  0.2 futex_wait_queue     python3
+

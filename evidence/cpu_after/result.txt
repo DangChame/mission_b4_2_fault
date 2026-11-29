@@ -1,0 +1,15 @@
+ended at  : 2026-11-29 03:47:20
+elapsed   : 39s
+samples   : 4
+exit code : -
+            (제한 시간까지 종료되지 않았다)
+
+[제한 시간 도달 시점의 프로세스 생존 여부]
+살아 있음 (PID 15)
+
+[ps -ef | grep agent_leak_app]
+agent-a+      15       1 99 03:46 ?        00:00:41 python3 /work/app/agent_leak_app.py
+
+[ps -L -p 15 -o pid,tid,stat,pcpu,pmem,wchan:22,comm]
+    PID     TID STAT %CPU %MEM WCHAN                  COMMAND
+     15      15 R     100  0.2 -                      python3
