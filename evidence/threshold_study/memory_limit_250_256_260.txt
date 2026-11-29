@@ -1,0 +1,28 @@
+########## MEMORY_LIMIT=250
+  결과: 죽음 exit=137
+  Resource Check MEMORY 줄: bash: line 7:     8 Killed                  /work/vendor/agent-leak-app-arm64 > /tmp/o.log 2>&1
+ [ MEMORY ] Limit: 250MB 		[ WARNING: Recommend Over 256MB ]
+  Heap 최고: 250
+  Heap 수열: 25 50 75 100 125 150 175 200 225 250 
+  CRITICAL 줄 수: 2
+    2026-11-29 04:43:28,609 [CRITICAL] [MemoryGuard] Memory limit exceeded (250MB >= 250MB) / (Recommend Over 256MB)
+    2026-11-29 04:43:28,609 [CRITICAL] [MemoryGuard] Self-terminating process 11 to prevent system instability.
+
+########## MEMORY_LIMIT=256
+bash: line 7:     8 Killed                  /work/vendor/agent-leak-app-arm64 > /tmp/o.log 2>&1
+  결과: 죽음 exit=137
+  Resource Check MEMORY 줄:  [ MEMORY ] Limit: 256MB 		[ WARNING: Recommend Over 256MB ]
+  Heap 최고: 275
+  Heap 수열: 25 50 75 100 125 150 175 200 225 250 275 
+  CRITICAL 줄 수: 2
+    2026-11-29 04:44:01,918 [CRITICAL] [MemoryGuard] Memory limit exceeded (275MB >= 256MB) / (Recommend Over 256MB)
+    2026-11-29 04:44:01,918 [CRITICAL] [MemoryGuard] Self-terminating process 11 to prevent system instability.
+
+########## MEMORY_LIMIT=260
+  결과: 70s 생존
+  Resource Check MEMORY 줄:  [ MEMORY ] Limit: 260MB 		[ OK ]
+bash: line 10:     8 Killed                  /work/vendor/agent-leak-app-arm64 > /tmp/o.log 2>&1
+  Heap 최고: 275
+  Heap 수열: 25 50 75 100 125 150 175 200 225 250 275 25 50 75 100 125 150 175 200 225 250 275 
+  CRITICAL 줄 수: 0
+

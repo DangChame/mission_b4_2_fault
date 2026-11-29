@@ -1,0 +1,20 @@
+########## MEMORY_LIMIT=200
+bash: line 7:     8 Killed                  /work/vendor/agent-leak-app-arm64 > /tmp/o.log 2>&1
+  죽음 exit=137
+  Heap 최고값과 CRITICAL:
+    최고 200MB
+    2026-11-29 04:37:08,433 [CRITICAL] [MemoryGuard] Memory limit exceeded (200MB >= 200MB) / (Recommend Over 256MB)
+    2026-11-29 04:37:08,433 [CRITICAL] [MemoryGuard] Self-terminating process 11 to prevent system instability.
+
+########## MEMORY_LIMIT=300
+  90s 생존 (죽지 않음)
+  Heap 최고값과 CRITICAL:
+    최고 300MB
+bash: line 10:     8 Killed                  /work/vendor/agent-leak-app-arm64 > /tmp/o.log 2>&1
+
+########## MEMORY_LIMIT=512
+  90s 생존 (죽지 않음)
+  Heap 최고값과 CRITICAL:
+    최고 525MB
+bash: line 10:     7 Killed                  /work/vendor/agent-leak-app-arm64 > /tmp/o.log 2>&1
+
