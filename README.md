@@ -179,6 +179,28 @@ evidence/<모드>_<라벨>/
 
 ---
 
+## 평가/시연용 한 방 스크립트
+
+맥에서 그냥 이거 하나 돌리면 됩니다. colima 가 꺼져 있으면 켜고, 이미지도 빌드합니다.
+
+```bash
+bash demo.sh          # 장애 3종 한 바퀴 (약 2분)
+bash demo.sh oom      # 하나만
+bash demo.sh cpu
+bash demo.sh dl
+```
+
+**미리 해둘 것** — 과정에서 받은 `agent-app-leak.zip` 을 `vendor/` 에 넣어야 합니다.
+바이너리는 저장소에 없습니다 (`.gitignore`).
+
+```bash
+unzip ~/Desktop/agent-app-leak.zip -d /tmp/agentzip
+mkdir -p vendor && cp /tmp/agentzip/agent-leak-app-* vendor/
+chmod +x vendor/agent-leak-app-*
+```
+
+없으면 `demo.sh` 가 이 명령들을 알려주고 멈춥니다.
+
 ## 돌려 보는 방법
 
 리눅스가 필요합니다. macOS 에는 `/proc` 이 없고 `free`, `ps -L`, `top -H` 가 다릅니다.
